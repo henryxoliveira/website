@@ -367,6 +367,10 @@ body.dark-mode.work-page .work-navbar.scrolled .dark-mode-toggle .moon-icon {
     z-index: 1002 !important;
 }
 
+.work-page-container section#parkd {
+    padding-bottom: 8px !important;
+}
+
 /* Work header layout */
 .work-page-container .work-header {
     display: flex !important;

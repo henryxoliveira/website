@@ -3,13 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
     <title>Work - Henrique Oliveira</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=11">
-    <link rel="stylesheet" href="work-styles.css">
+    <link rel="stylesheet" href="styles.css?v=15">
+    <link rel="stylesheet" href="work-styles.css?v=2">
 </head>
 <body class="work-page">
     <!-- Custom Work Page Navigation Header -->
@@ -89,7 +91,7 @@
             </section>
 
             <!-- Engineering Manager & Co-Founder - Parkd -->
-            <section id="parkd" style="padding-bottom: 8px !important;">
+            <section id="parkd">
                 <div class="work-header">
                     <div class="work-info">
                         <h1 class="section-header"><a href="https://parkd.io/" target="_blank" rel="noopener noreferrer">PARKD</a></h1>
@@ -109,7 +111,7 @@
                     <li>Their entire parking management system runs on Parkd, managing an estimated $100K per year in school revenue via parking permits</li>
                     <li>With SCU, we're still integrating with our school's camera system, but progress is coming soon (lots of bureaucracy and approvals to overcome first)</li>
                 </ul>
-                <a href="projects.html#parkd" class="see-more-button" style="margin: 0; transform: none; left: auto; text-transform: none; font-size: 20px; padding: 8px 0;">I write more on the engineering side here</a>
+                <a href="projects.html#parkd" class="see-more-button prose-more">I write more on the engineering side here</a>
             </section>
 
 
@@ -288,7 +290,7 @@
     </div>
 
         <!-- Bottom Back Button -->
-        <div class="back-button-container" style="margin-top: 40px; margin-bottom: 40px; padding-left: 4%;">
+        <div class="back-button-container back-button-bottom">
             <a href="index.html" class="back-button">< BACK</a>
         </div>
         

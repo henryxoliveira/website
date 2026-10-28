@@ -1,50 +1,42 @@
-// Test if JavaScript is loading
-console.log('Script.js is loading...');
+function readDarkMode() {
+    try {
+        return localStorage.getItem('darkMode');
+    } catch (_) {
+        return null;
+    }
+}
+
+function writeDarkMode(value) {
+    try {
+        localStorage.setItem('darkMode', value);
+    } catch (_) {}
+}
 
 // Dark mode toggle functionality
 document.addEventListener('DOMContentLoaded', function() {
-    console.log('DOM Content Loaded - Dark mode script starting...');
     const darkModeToggle = document.getElementById('darkModeToggle');
     const body = document.body;
-    
-    // Debug: Check if button is found
-    console.log('Dark mode toggle button found:', darkModeToggle);
-    
-    // Check for saved preference and apply it immediately
+
+    // Only the fixed string "enabled" turns dark mode on.
     function applyDarkMode() {
-        const savedMode = localStorage.getItem('darkMode');
-        if (savedMode === 'enabled') {
+        if (readDarkMode() === 'enabled') {
             body.classList.add('dark-mode');
         } else {
             body.classList.remove('dark-mode');
         }
     }
-    
-    // Apply dark mode state on page load
+
     applyDarkMode();
-    
-    // Toggle between dark and light mode
+
     if (darkModeToggle) {
-        console.log('Adding click event listener to dark mode toggle');
         darkModeToggle.addEventListener('click', function() {
-            console.log('Dark mode toggle clicked!');
             body.classList.toggle('dark-mode');
-            
-            // Visual feedback
-            console.log('Body classes after toggle:', body.className);
-            console.log('Dark mode class present:', body.classList.contains('dark-mode'));
-            
-            // Save preference
             if (body.classList.contains('dark-mode')) {
-                localStorage.setItem('darkMode', 'enabled');
-                console.log('Dark mode enabled');
+                writeDarkMode('enabled');
             } else {
-                localStorage.setItem('darkMode', 'disabled');
-                console.log('Dark mode disabled');
+                writeDarkMode('disabled');
             }
         });
-    } else {
-        console.error('Dark mode toggle button not found!');
     }
     
     // Listen for storage changes (in case user opens multiple tabs)
@@ -460,11 +452,7 @@ document.addEventListener('DOMContentLoaded', function() {
             }
         }
         
-        // Debug logging
-        console.log(`Scroll: ${scrollY}px, Section: ${newSection}, Previous: ${currentSection}`);
-        
         if (newSection !== currentSection) {
-            console.log(`Changing from ${currentSection} to ${newSection}`);
             currentSection = newSection;
             updateIndicator();
         }
@@ -479,9 +467,7 @@ document.addEventListener('DOMContentLoaded', function() {
             // Use offsetLeft for more reliable positioning relative to the container
             const leftPosition = activeLink.offsetLeft;
             const width = activeLink.offsetWidth;
-            
-            console.log(`Positioning indicator for ${currentSection}: left=${leftPosition}px, width=${width}px`);
-            
+
             navIndicator.style.left = leftPosition + 'px';
             navIndicator.style.width = width + 'px';
             
@@ -556,9 +542,6 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Add scroll event listener (only for main page)
     if (!isSubpage) {
-        console.log('JavaScript is running!'); // Simple test
-        console.log('Current page:', window.location.pathname);
-        
         // Set initial navbar state
         navbar.classList.add('transparent');
         
