@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
+    <title>Henrique Oliveira - Portfolio</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="stylesheet" href="styles.css?v=16">
+</head>
+<body>
+
+    <!-- Navigation Header -->
+    <nav class="navbar">
+                 <div class="nav-container">
+             <a href="#home" class="nav-link" data-section="home">HOME</a>
+             <a href="#work" class="nav-link" data-section="work">WORK</a>
+             <a href="#projects" class="nav-link" data-section="projects">PROJECTS</a>
+             <a href="#university" class="nav-link" data-section="university">UNIVERSITY</a>
+             <a href="#publications" class="nav-link" data-section="publications">PUBLICATIONS</a>
+             <a href="#connect" class="nav-link" data-section="connect">CONNECT</a>
+             <div class="nav-indicator"></div>
+         </div>
+        
+        <!-- Dark Mode Toggle Button -->
+        <button id="darkModeToggle" class="dark-mode-toggle" aria-label="Toggle dark mode">
+            <svg class="sun-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="12" cy="12" r="5"></circle>
+                <line x1="12" y1="1" x2="12" y2="3"></line>
+                <line x1="12" y1="21" x2="12" y2="23"></line>
+                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                <line x1="1" y1="12" x2="3" y2="12"></line>
+                <line x1="21" y1="12" x2="23" y2="12"></line>
+                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+            </svg>
+            <svg class="moon-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+        </button>
+    </nav>
+
+    <!-- Profile Section (Fixed) -->
+    <section class="profile-section">
+        <div class="profile-content">
+            <div class="profile-text">
+                <h1>Henrique Oliveira</h1>
+                <p>Computer Science Undergrad</p>
+            </div>
+        </div>        
+    </section>    
+
+    <div class="scroll-container">
+        <!-- Hero Section -->
+        <section class="hero" id="home">
+            <!-- Hero content -->
+        </section>
+        
+        <!-- Full Width Background Image -->
+        <div class="full-width-background">
+            <img src="assets/pexels-florencia-potter-82066-351283.jpg" alt="Rio de Janeiro Bay" class="background-image">
+        </div>
+        
+                 <section id="about">
+             <h1 class="section-header">About Me</h1>
+             <div class="about-content">
+                 <img src="assets/IMG_7729.jpeg" alt="Henrique Oliveira" class="about-photo">
+                 <div class="about-text">
+                     <p>I'm currently an undergrad at Santa Clara University, studying Computer Science and Management Information Systems.</p>
+                     
+                     <p>I am from São Paulo, Brazil, but grew up in the San Francisco Bay Area. Growing up in Silicon Valley while coming from a South American immigrant household gave me a unique perspective:</p>
+                     
+                     <p>I've always been surrounded by innovation and technology, having begun coding at age 10 and startups at 16, while also being grounded in humanity and the world outside the Valley.</p>
+                     
+                     <p>Outside of school and work, I'm usually playing guitar, playing chess or being outdoors.</p>
+                     
+                     <p>Looking ahead, I'm excited to keep growing as a product-minded engineer.</p>
+                 </div>
+             </div>
+         </section>
+
+                <section id="work">
+            <h1 class="section-header">Work Experience</h1>
+            <p>I've worked across startups, venture capital, and university organizations. Lately my focus has been on improving my technical skills as an engineer and shipping innovative products across large organizations.</p>
+            <p>Last summer I interned at GitHub within their Security Products org, where I focused on evaluations and benchmarking for LLM-based code security tools.</p>
+            
+            <div class="resume-link-row">
+                <a href="assets/Henrique Oliveira - Resume.pdf?v=15" class="see-more-button" target="_blank" rel="noopener noreferrer">View Resume</a>
+            </div>
+            <div class="stack-links">
+                <a href="work.html" class="see-more-button link-flat">View Work Experience</a>
+                <a href="work.html#github" class="see-more-button link-indent">Github - Product Management Intern</a>
+                <a href="work.html#parkd" class="see-more-button link-indent">Parkd - Engineering Manager & Co-Founder</a>
+                <a href="work.html#permiso" class="see-more-button link-indent">Permiso - Product Management Intern</a>
+                <!-- <a href="work.html#battery" class="see-more-button link-indent">Battery Ventures - Analyst Extern</a> -->
+                <!-- <a href="work.html#why-product-management" class="see-more-button link-indent">Why Product Management</a> -->
+           </div>
+         </section>
+
+
+
+                 <section id="projects">
+             <h1 class="section-header">Projects</h1>
+             <p>I'm always using computers to build things and experimenting with new technologies as a way to learn, and sharing my builds here.</p>
+             
+             <!-- Hackathons & Competitions (commented out - add back later if desired)
+             Uncomment and place the three links inside the <div> below (after the CRAWLAI block) to restore.
+             <p>As I keep learning, I'll be adding hackathons, side builds, and new experiments along the way. See more below.</p>
+                <a href="university.html" class="see-more-button link-flat">View Hackathons & Competitions</a>
+                <a href="university.html" class="see-more-button link-indent">Venture Capital Investment Competition - Winter 2026</a>
+                <a href="university.html" class="see-more-button link-indent">Intel Hackathon - Spring 2025</a>
+            -->
+            <div class="stack-links">
+                <div class="project-row project-row-flat">
+                    <a href="https://github.com/henryxoliveira" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">View GitHub</a>
+                    <a href="projects.html" class="see-more-button link-flat">View Projects Page</a>
+                </div>
+                <div class="project-row">
+                    <span class="project-name">PARKD:</span>
+                    <a href="projects.html#parkd" class="see-more-button link-flat">DESCRIPTION</a>
+                    <a href="https://parkd.io" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">WEBSITE</a>
+                </div>
+                <div class="project-row">
+                    <span class="project-name">FPGA LLM INFERENCE ACCELERATOR:</span>
+                    <a href="projects.html#fpga-llm-accelerator" class="see-more-button link-flat">DESCRIPTION</a>
+                    <a href="https://github.com/henryxoliveira/kv260-llm-cluster" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
+                </div>
+                <div class="project-row">
+                    <span class="project-name">THREADED NEXUS:</span>
+                    <a href="projects.html#threaded-nexus" class="see-more-button link-flat">DESCRIPTION</a>
+                    <a href="https://threadednexus.com/" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">WEBSITE</a>
+                    <a href="https://github.com/henryxoliveira/threaded-nexus-v1" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
+                </div>
+                <!-- <div class="project-row">
+                    <span class="project-name">TOWER OF HANOI:</span>
+                    <a href="projects.html#tower-of-hanoi" class="see-more-button link-flat">DESCRIPTION</a>
+                    <a href="https://github.com/henryxoliveira/tower-of-hanoi" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
+                </div> -->
+                <div class="project-row">
+                    <span class="project-name">CRAWLAI:</span>
+                    <a href="projects.html#crawlai" class="see-more-button link-flat">DESCRIPTION</a>
+                    <a href="https://crawlai.dev/" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">WEBSITE</a>
+                    <a href="https://github.com/henryxoliveira/crawlai" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">GITHUB REPO</a>
+                </div>
+            </div>
+         </section>
+
+                 <section id="university">
+             <h1 class="section-header">University</h1>
+             <p>I'm currently completing my bachelor's in Computer Science at Santa Clara University, with a minor in Management Information Systems.</p>
+             
+             <p>I'm also heavily involved in student organizations like the Santa Clara Investment Fund, where I lead tech research; Chalkboard, a student entrepreneurship group; and the Latinx Student Union.</p>
+             
+            <div class="stack-links">
+                <a href="university.html" class="see-more-button link-flat">View University Experience</a>
+                <a href="university.html#academics" class="see-more-button link-indent">Computer Science & Management Information Systems</a>
+                <a href="university.html#scif" class="see-more-button link-flat">View Clubs & Organizations</a>
+                <a href="university.html#scif" class="see-more-button link-indent">Analyst - Santa Clara Investment Fund</a>
+                <!-- <a href="university.html#lbsa" class="see-more-button link-indent">EXTERNAL AFFAIRS - LATINX BUSINESS STUDENT ASSOCIATION</a> -->
+                <a href="university.html#chalkboard" class="see-more-button link-indent">Member - Chalkboard</a>
+                <!-- <a href="university.html#beach" class="see-more-button link-indent">Advisor - Bronco Entrepreneurs Applied Collaboration Hub</a> -->
+            </div>
+         </section>
+
+                 <section id="publications">
+             <h1 class="section-header">Publications</h1>
+             <p>I've been trying to publish more to better showcase my work, thoughts, and experiences.</p>
+             
+             <p>On my Substack, <em>Growing Exponentially</em>, I share essays on my experiences throughout various projects and experiences, along with personal research on AI, cybersecurity, and broader tech trends.</p>
+             
+             <p>I've also co-authored research memos for the technology sector of the Santa Clara Investment Fund.</p>
+             
+            <div class="stack-links">
+                <a href="https://substack.com/@growingexponentially" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">View Substack</a>
+                <a href="https://substack.com/@growingexponentially" class="see-more-button link-indent" target="_blank" rel="noopener noreferrer">Building a B2C AI Growth Engine</a>
+                <a href="https://substack.com/@growingexponentially" class="see-more-button link-indent" target="_blank" rel="noopener noreferrer">Why I'm Majoring in Computer Science in the Age of AI</a>
+                 <a href="https://www.santaclarainvestmentfund.com/research" class="see-more-button link-flat" target="_blank" rel="noopener noreferrer">SCIF Research</a>
+                 <a href="https://static1.squarespace.com/static/6304219c8b5f141beeb099a9/t/6786d1a16d368d05a5443282/1736888759020/TMT+Sector+Report+Fall+24.pdf" class="see-more-button link-indent" target="_blank" rel="noopener noreferrer">Fall 2024 Tech Sector Report</a>
+                 <a href="https://static1.squarespace.com/static/6304219c8b5f141beeb099a9/t/659ba9a9ea57bc7b13672125/1704700340300/TMT+Sector+Report+v2.pdf" class="see-more-button link-indent" target="_blank" rel="noopener noreferrer">Fall 2023 Tech Sector Report</a>
+             </div>
+         </section>
+
+        <section id="connect">
+            <h1 class="section-header">Connect</h1>
+            <p>Check out my social media accounts below, and always feel free to connect.</p>
+            <div class="connect-links">
+                <a href="https://www.linkedin.com/in/henrique-de-mello-oliveira/" class="connect-link" target="_blank" rel="noopener noreferrer">
+                    LinkedIn
+                </a>
+                <a href="https://x.com/henryxoliveira" class="connect-link" target="_blank" rel="noopener noreferrer">
+                    X / TWITTER
+                </a>
+                <a href="https://github.com/henryxoliveira" class="connect-link" target="_blank" rel="noopener noreferrer">
+                    GitHub
+                </a>
+                <a href="https://www.instagram.com/henryxoliveira/" class="connect-link" target="_blank" rel="noopener noreferrer">
+                    Instagram
+                </a>
+                <a href="https://substack.com/@growingexponentially" class="connect-link" target="_blank" rel="noopener noreferrer">
+                    Substack
+                </a>
+                <a href="mailto:holiveira@scu.edu" class="connect-link">
+                    Email
+                </a>
+            </div>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Henrique Oliveira</p>
+    </footer>
+
+    <script src="script.js?v=2"></script>
+</body>
+</html>

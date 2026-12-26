@@ -47,71 +47,71 @@ document.addEventListener('DOMContentLoaded', function() {
     });
 });
 
+// Sliding navbar underline, shared by every page.
+// It is drawn from the active link's live position, so it stays on the link even while
+// the navbar resizes. When the link changes, the old offset eases to zero (the slide).
+function createNavIndicator(nav, indicator) {
+    const SLIDE_MS = 300;
+    const NAVBAR_RESIZE_MS = 700; // Slightly longer than the navbar's 0.6s CSS transition
+    let activeLink = null;
+    let offsetLeft = 0;
+    let offsetWidth = 0;
+    let slideStart = -Infinity;
+    let trackUntil = 0;
+    let frame = null;
+    
+    function draw(now) {
+        frame = null;
+        if (!activeLink) return;
+        const progress = Math.min(Math.max((now - slideStart) / SLIDE_MS, 0), 1);
+        const remaining = Math.pow(1 - progress, 3);
+        indicator.style.left = (activeLink.offsetLeft + offsetLeft * remaining) + 'px';
+        indicator.style.width = Math.max(activeLink.offsetWidth + offsetWidth * remaining, 0) + 'px';
+        indicator.classList.add('positioned');
+        if (progress < 1 || now < trackUntil) frame = requestAnimationFrame(draw);
+    }
+    
+    // Slide from wherever the line is now to the given link
+    function moveTo(link) {
+        if (!link || link === activeLink) return;
+        activeLink = link;
+        if (indicator.classList.contains('positioned')) {
+            offsetLeft = parseFloat(indicator.style.left) - link.offsetLeft;
+            offsetWidth = parseFloat(indicator.style.width) - link.offsetWidth;
+            slideStart = performance.now();
+        }
+        if (frame === null) frame = requestAnimationFrame(draw);
+    }
+    
+    // Follow the link while the layout is changing, starting right away
+    function track() {
+        const now = performance.now();
+        trackUntil = now + NAVBAR_RESIZE_MS;
+        if (frame !== null) cancelAnimationFrame(frame);
+        draw(now);
+    }
+    
+    // Links move when the navbar shrinks, the window resizes or the web font loads
+    new MutationObserver(track).observe(nav, { attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', track);
+    if (document.fonts) document.fonts.ready.then(track);
+    
+    return { moveTo };
+}
+
 // Navbar shrink on scroll
 document.addEventListener('DOMContentLoaded', function() {
     const navbar = document.querySelector('.navbar');
     if (!navbar) return; // Skip if navbar doesn't exist (e.g., university page)
     let ticking = false;
-    let lastScrollY = window.scrollY;
     
     function updateNavbar() {
-        const currentScrollY = window.scrollY;
-        const shouldBeScrolled = currentScrollY > 50;
-        const isScrolled = navbar.classList.contains('scrolled');
-        const isTransparent = navbar.classList.contains('transparent');
-        const isVisible = navbar.classList.contains('visible');
+        const scrollY = window.scrollY;
         
-        // Handle transparency states
-        if (currentScrollY <= 10) {
-            // At the very top - fully transparent
-            if (!navbar.classList.contains('transparent')) {
-                navbar.classList.add('transitioning');
-                navbar.classList.add('transparent');
-                navbar.classList.remove('visible', 'scrolled');
-                // Show indicator after transition completes
-                setTimeout(() => {
-                    navbar.classList.remove('transitioning');
-                    if (window.forceIndicatorUpdate) window.forceIndicatorUpdate();
-                }, 600);
-            }
-        } else if (currentScrollY > 10 && currentScrollY <= 50) {
-            // Scrolled but not enough to shrink - visible with blur
-            if (!navbar.classList.contains('visible') || navbar.classList.contains('scrolled')) {
-                navbar.classList.add('transitioning');
-                navbar.classList.remove('transparent');
-                navbar.classList.add('visible');
-                navbar.classList.remove('scrolled');
-                // Show indicator after transition completes
-                setTimeout(() => {
-                    navbar.classList.remove('transitioning');
-                    if (window.forceIndicatorUpdate) window.forceIndicatorUpdate();
-                }, 600);
-            }
-        } else {
-            // Scrolled enough to shrink - visible and shrunk
-            navbar.classList.remove('transparent');
-            navbar.classList.add('visible');
-            
-            if (shouldBeScrolled && !isScrolled) {
-                navbar.classList.add('transitioning');
-                navbar.classList.add('scrolled');
-                // Show indicator after transition completes
-                setTimeout(() => {
-                    navbar.classList.remove('transitioning');
-                    if (window.forceIndicatorUpdate) window.forceIndicatorUpdate();
-                }, 600);
-            } else if (!shouldBeScrolled && isScrolled) {
-                navbar.classList.add('transitioning');
-                navbar.classList.remove('scrolled');
-                // Show indicator after transition completes
-                setTimeout(() => {
-                    navbar.classList.remove('transitioning');
-                    if (window.forceIndicatorUpdate) window.forceIndicatorUpdate();
-                }, 600);
-            }
-        }
+        navbar.classList.toggle('transparent', scrollY <= 10); // At the very top
+        navbar.classList.toggle('visible', scrollY > 10);      // Blurred background
+        navbar.classList.toggle('scrolled', scrollY > 50);     // Shrunk
         
-        lastScrollY = currentScrollY;
         ticking = false;
     }
     
@@ -364,28 +364,84 @@ document.addEventListener('DOMContentLoaded', function() {
     updateUniversityNavbar();
 });
 
+// Section indicator for the work, projects and university navbars.
+document.addEventListener('DOMContentLoaded', function() {
+    const links = Array.from(document.querySelectorAll('.work-nav-link, .projects-nav-link, .university-nav-link'));
+    const items = links
+        .map(link => ({ link, section: document.getElementById(link.getAttribute('href').slice(1)) }))
+        .filter(item => item.section);
+    if (!items.length) return;
+    
+    const line = document.createElement('div');
+    line.className = 'nav-indicator';
+    links[0].parentElement.appendChild(line);
+    const indicator = createNavIndicator(links[0].closest('nav'), line);
+    
+    // A hovered link shows its own underline instead
+    links.forEach(link => {
+        link.addEventListener('mouseenter', () => line.classList.add('hover-hidden'));
+        link.addEventListener('mouseleave', () => line.classList.remove('hover-hidden'));
+    });
+    
+    let holdTimer = null; // Set while a nav click is scrolling the page
+    
+    // The current section is the last one to pass 30% down the screen. Sections without
+    // their own link (e.g. Greenfield) count as part of the link before them.
+    function updateCurrent() {
+        if (holdTimer) return;
+        const atBottom = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 100;
+        const threshold = window.innerHeight * 0.3;
+        const passed = items.filter(item => item.section.getBoundingClientRect().top <= threshold);
+        const current = atBottom ? items[items.length - 1] : passed[passed.length - 1] || items[0];
+        indicator.moveTo(current.link);
+    }
+    
+    function release() {
+        clearTimeout(holdTimer);
+        holdTimer = null;
+    }
+    
+    // Keep the clicked link current until scrolling has stopped
+    function hold() {
+        clearTimeout(holdTimer);
+        holdTimer = setTimeout(release, 150);
+    }
+    
+    items.forEach(item => item.link.addEventListener('click', function() {
+        indicator.moveTo(item.link);
+        hold();
+    }));
+    
+    window.addEventListener('scroll', function() {
+        if (holdTimer) hold();
+        updateCurrent();
+    }, { passive: true });
+    
+    ['wheel', 'touchstart', 'keydown'].forEach(type => window.addEventListener(type, release, { passive: true }));
+    window.addEventListener('resize', updateCurrent);
+    
+    updateCurrent();
+});
+
 // Navigation functionality
 document.addEventListener('DOMContentLoaded', function() {
     const navLinks = document.querySelectorAll('.nav-link');
     const navIndicator = document.querySelector('.nav-indicator');
     const navbar = document.querySelector('.navbar');
-    const sections = ['home', 'about', 'work', 'projects', 'university', 'publications', 'connect'];
     
     let currentSection = 'home';
-    let isHovering = false;
-    let hoveredLink = null;
+    let scrollLockTimer = null; // Set while a nav click is scrolling the page
     
     // Check if we're on a subpage
-    const isSubpage = window.location.pathname !== '/' && window.location.pathname !== '/index.html';
+    const isSubpage = !navbar; // Only the main page has .navbar
     
-    // Make function available globally
-    window.forceIndicatorUpdate = forceIndicatorUpdate;
+    const indicator = !isSubpage && navIndicator ? createNavIndicator(navbar, navIndicator) : null;
     
     // Set active navigation link for subpages (compare href strings — avoid querySelector injection from pathname)
     if (isSubpage) {
         const segment = window.location.pathname.split('/').pop() || '';
         const currentPage = segment.replace(/\.html$/i, '');
-        const expectedHref = `index.html#${currentPage}`;
+        const expectedHref = `home.html#${currentPage}`;
         document.querySelectorAll('.nav-link').forEach(function (link) {
             if (link.getAttribute('href') === expectedHref) {
                 link.classList.add('active');
@@ -395,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function() {
     
     // Function to update active section based on scroll position (only for main page)
     function updateActiveSection() {
-        if (isSubpage) return; // Don't update if on subpage (but allow during hovering)
+        if (isSubpage || scrollLockTimer) return; // Don't chase sections passed during a click scroll
         
         const scrollY = window.scrollY;
         const windowHeight = window.innerHeight;
@@ -404,21 +460,11 @@ document.addEventListener('DOMContentLoaded', function() {
         let newSection = 'home';
         
         // Get section positions
-        const homeSection = document.getElementById('home');
-        const aboutSection = document.getElementById('about');
         const workSection = document.getElementById('work');
         const projectsSection = document.getElementById('projects');
         const universitySection = document.getElementById('university');
         const publicationsSection = document.getElementById('publications');
         const connectSection = document.getElementById('connect');
-        
-        // Calculate section boundaries
-        const homeBottom = homeSection ? homeSection.offsetTop + homeSection.offsetHeight : 0;
-        const aboutBottom = aboutSection ? aboutSection.offsetTop + aboutSection.offsetHeight : 0;
-        const workBottom = workSection ? workSection.offsetTop + workSection.offsetHeight : 0;
-        const projectsBottom = projectsSection ? projectsSection.offsetTop + projectsSection.offsetHeight : 0;
-        const universityBottom = universitySection ? universitySection.offsetTop + universitySection.offsetHeight : 0;
-        const publicationsBottom = publicationsSection ? publicationsSection.offsetTop + publicationsSection.offsetHeight : 0;
         
         // Determine active section based on scroll position
         // If at the very top of the page, always show "home" as active
@@ -435,10 +481,8 @@ document.addEventListener('DOMContentLoaded', function() {
             
             if (scrollY >= bottomThreshold) {
                 newSection = 'connect';
-            } else if (scrollThreshold < aboutSection.offsetTop) {
-                newSection = 'home';
             } else if (scrollThreshold < workSection.offsetTop) {
-                newSection = 'about';
+                newSection = 'home'; // Home includes the About section
             } else if (scrollThreshold < projectsSection.offsetTop) {
                 newSection = 'work';
             } else if (scrollThreshold < universitySection.offsetTop) {
@@ -458,32 +502,20 @@ document.addEventListener('DOMContentLoaded', function() {
         }
     }
     
-    // Function to update the indicator position
+    // Slide the indicator to the active section's link
     function updateIndicator() {
-        if (isSubpage) return; // Don't update indicator on subpages
-        
-        const activeLink = document.querySelector(`[data-section="${currentSection}"]`);
-        if (activeLink && !isHovering && navIndicator) {
-            // Use offsetLeft for more reliable positioning relative to the container
-            const leftPosition = activeLink.offsetLeft;
-            const width = activeLink.offsetWidth;
-
-            navIndicator.style.left = leftPosition + 'px';
-            navIndicator.style.width = width + 'px';
-            
-            // Mark as positioned so it becomes visible
-            navIndicator.classList.add('positioned');
-        }
+        if (indicator) indicator.moveTo(document.querySelector(`[data-section="${currentSection}"]`));
     }
     
-    // Function to force indicator update without transition interference
-    function forceIndicatorUpdate() {
-        if (!isSubpage && navIndicator) {
-            // Use a more efficient approach
-            requestAnimationFrame(() => {
-                updateIndicator();
-            });
-        }
+    // Hold the clicked section until scrolling has stopped
+    function lockSectionDuringScroll() {
+        clearTimeout(scrollLockTimer);
+        scrollLockTimer = setTimeout(unlockSection, 150);
+    }
+    
+    function unlockSection() {
+        clearTimeout(scrollLockTimer);
+        scrollLockTimer = null;
     }
     
     // Add hover event listeners
@@ -491,29 +523,21 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('mouseenter', function() {
             if (isSubpage) return; // Don't handle hover effects on subpages
             
-            isHovering = true;
-            hoveredLink = this;
-            
             // Show hover line
             this.classList.add('hover');
             
             // Hide the main indicator
-            if (navIndicator) {
-                navIndicator.style.width = '0';
-            }
+            if (navIndicator) navIndicator.classList.add('hover-hidden');
         });
         
         link.addEventListener('mouseleave', function() {
             if (isSubpage) return; // Don't handle hover effects on subpages
             
-            isHovering = false;
-            hoveredLink = null;
-            
             // Hide hover line
             this.classList.remove('hover');
             
             // Show the main indicator again
-            updateIndicator();
+            if (navIndicator) navIndicator.classList.remove('hover-hidden');
         });
         
         // Add click event listeners
@@ -529,24 +553,26 @@ document.addEventListener('DOMContentLoaded', function() {
             const targetSection = document.getElementById(targetId);
             
             if (targetSection) {
-                targetSection.scrollIntoView({ behavior: 'smooth' });
                 currentSection = targetId;
-                
-                // Update indicator after scroll
-                setTimeout(() => {
-                    updateIndicator();
-                }, 100);
+                lockSectionDuringScroll();
+                updateIndicator();
+                targetSection.scrollIntoView({ behavior: 'smooth' });
             }
         });
     });
     
     // Add scroll event listener (only for main page)
     if (!isSubpage) {
-        // Set initial navbar state
-        navbar.classList.add('transparent');
-        
         // Separate scroll listener for section detection
-        window.addEventListener('scroll', updateActiveSection);
+        window.addEventListener('scroll', function() {
+            if (scrollLockTimer) lockSectionDuringScroll(); // Still moving, so extend the hold
+            updateActiveSection();
+        }, { passive: true });
+        
+        // If the visitor takes over mid-scroll, go back to following the page
+        ['wheel', 'touchstart', 'keydown'].forEach(function(type) {
+            window.addEventListener(type, unlockSection, { passive: true });
+        });
         
         // Initial setup - let scroll detection determine the active section
         updateActiveSection();
@@ -572,7 +598,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (sameOriginReferrer) {
                 window.history.back();
             } else {
-                window.location.href = 'index.html';
+                window.location.href = 'home.html';
             }
         });
     }

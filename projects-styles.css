@@ -26,7 +26,6 @@
 }
 
 .projects-navbar.scrolled {
-    max-width: 750px;
     padding: 20px 40px;
     border-radius: 50px;
     margin-top: 0;
@@ -53,7 +52,7 @@
 .projects-nav-back {
     text-decoration: none;
     color: #333;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     letter-spacing: 1px;
     padding: 10px 0;
@@ -92,7 +91,7 @@
 
 .projects-nav-links {
     display: flex;
-    gap: 20px;
+    gap: 38px;
     align-items: center;
     flex-wrap: wrap;
 }
@@ -100,7 +99,7 @@
 .projects-nav-link {
     text-decoration: none;
     color: #333;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     letter-spacing: 1px;
     padding: 10px 0;
@@ -153,7 +152,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled {
 }
 
 body.dark-mode.projects-page .projects-nav-back {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-back,
@@ -162,7 +161,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-back {
 }
 
 body.dark-mode.projects-page .projects-nav-back:hover {
-    color: #000;
+    color: #cccccc;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-back:hover,
@@ -171,7 +170,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-back:hover 
 }
 
 body.dark-mode.projects-page .projects-nav-back::after {
-    background-color: #555;
+    background-color: #ffffff;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-back::after,
@@ -180,7 +179,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-back::after
 }
 
 body.dark-mode.projects-page .projects-nav-link {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-link,
@@ -189,7 +188,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-link {
 }
 
 body.dark-mode.projects-page .projects-nav-link:hover {
-    color: #000;
+    color: #cccccc;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-link:hover,
@@ -198,7 +197,7 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-link:hover 
 }
 
 body.dark-mode.projects-page .projects-nav-link::after {
-    background-color: #555;
+    background-color: #ffffff;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .projects-nav-link::after,
@@ -206,18 +205,15 @@ body.dark-mode.projects-page .projects-navbar.scrolled .projects-nav-link::after
     background-color: #ffffff;
 }
 
-body.dark-mode.projects-page .projects-navbar.visible a,
-body.dark-mode.projects-page .projects-navbar.visible a:link,
-body.dark-mode.projects-page .projects-navbar.visible a:visited,
-body.dark-mode.projects-page .projects-navbar.scrolled a,
-body.dark-mode.projects-page .projects-navbar.scrolled a:link,
-body.dark-mode.projects-page .projects-navbar.scrolled a:visited {
+body.dark-mode.projects-page .projects-navbar a,
+body.dark-mode.projects-page .projects-navbar a:link,
+body.dark-mode.projects-page .projects-navbar a:visited {
     color: #ffffff !important;
 }
 
 /* Dark mode toggle icon colors for custom projects navbar states */
 body.dark-mode.projects-page .dark-mode-toggle .moon-icon {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.projects-page .projects-navbar.visible .dark-mode-toggle .moon-icon,
@@ -455,6 +451,21 @@ body.dark-mode.projects-page .full-width-background {
     hyphens: auto !important;
 }
 
+/* List styling to match paragraph text */
+.projects-page-container section ul {
+    font-size: 1.1em !important;
+    list-style-type: "-\00a0\00a0" !important;
+    line-height: 1.6 !important;
+    margin-bottom: 15px !important;
+    color: #333 !important;
+}
+
+.projects-page-container section li {
+    font-size: 1em !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
 /* Parkd: alternating flush-left and indented body copy (matches design) */
 .projects-page-container #parkd p.projects-body-indent,
 .projects-page-container #parkd ul.projects-body-indent {
@@ -507,8 +518,21 @@ body.dark-mode.projects-page .projects-page-container .project-meta {
     color: #999 !important;
 }
 
+body.dark-mode.projects-page .projects-page-container section ul,
 body.dark-mode.projects-page .projects-page-container section p {
     color: #ffffff !important;
+}
+
+/* Small windows: tighten the navbar so links clear the back link */
+@media (min-width: 769px) and (max-width: 1000px) {
+    .projects-nav-links {
+        gap: 14px;
+    }
+
+    .projects-nav-back,
+    .projects-nav-link {
+        font-size: 16px;
+    }
 }
 
 /* Mobile responsive */

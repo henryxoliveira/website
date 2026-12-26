@@ -10,20 +10,20 @@
     <link href="https://fonts.googleapis.com/css2?family=Work+Sans:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
     <title>Projects - Henrique Oliveira</title>
     <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
-    <link rel="stylesheet" href="styles.css?v=15">
-    <link rel="stylesheet" href="projects-styles.css?v=11">
+    <link rel="stylesheet" href="styles.css?v=16">
+    <link rel="stylesheet" href="projects-styles.css?v=12">
 </head>
 <body class="projects-page">
     <!-- Custom Projects Page Navigation Header -->
     <nav class="projects-navbar">
         <div class="projects-nav-container">
-            <a href="index.html" class="projects-nav-back">< BACK</a>
+            <a href="home.html" class="projects-nav-back">< BACK</a>
             <div class="projects-nav-links">
                 <a href="#parkd" class="projects-nav-link">PARKD</a>
+                <a href="#fpga-llm-accelerator" class="projects-nav-link">FPGA LLM ENGINE</a>
                 <a href="#threaded-nexus" class="projects-nav-link">THREADED NEXUS</a>
-                <a href="#tower-of-hanoi" class="projects-nav-link">TOWER OF HANOI</a>
                 <a href="#crawlai" class="projects-nav-link">CRAWLAI</a>
-                <a href="#this-website" class="projects-nav-link">WEBSITE</a>
+                <a href="#tower-of-hanoi" class="projects-nav-link">OTHER</a>
             </div>
         </div>
         
@@ -88,6 +88,26 @@
                 <p class="projects-body-indent">It&rsquo;s not just about writing code, it&rsquo;s about organizing people around a vision, making smart technical decisions, and building something that solves a real operational problem</p>
             </section>
 
+            <!-- FPGA LLM Inference Accelerator Project -->
+            <section id="fpga-llm-accelerator">
+                <div class="projects-header">
+                    <div class="projects-info">
+                        <h1 class="section-header"><a href="https://github.com/henryxoliveira/kv260-llm-cluster" target="_blank" rel="noopener noreferrer">FPGA LLM INFERENCE ACCELERATOR</a></h1>
+                    </div>
+                </div>
+                <p>I'm building an accelerator for running small language models on an AMD Kria KV260 FPGA board, to learn hardware design and see for myself what limits LLM inference</p>
+                <ul>
+                    <li>Generating each token means streaming every weight in the model through the compute units, so speed mostly comes down to memory bandwidth</li>
+                    <li>The goal is to see how close a custom datapath can get to that limit</li>
+                </ul>
+                <p>So far, I've designed the core matrix-vector engine in SystemVerilog:</p>
+                <ul>
+                    <li>It multiplies 16 INT8 weights per clock cycle using 16 DSP slices, and is sized for the 15M and 110M-parameter llama2.c models</li>
+                    <li>In simulation, its output matches a NumPy reference bit for bit, and it meets timing at 200 MHz in Vivado</li>
+                </ul>
+                <p>Next up is getting the engine running on the board itself, then generating text with the 15M-parameter model. Later on, I plan to connect four boards into a cluster</p>
+            </section>
+
             <!-- Threaded Nexus Project -->
             <section id="threaded-nexus">
                 <div class="projects-header">
@@ -107,21 +127,6 @@
                     <li>It replaces fragmented networking workflow with a single, intelligent layer for managing and scaling meaningful relationships</li>
                 </ul>
                 <p>It's also a work in progress, more coming soon.</p>
-            </section>
-
-            <!-- Tower of Hanoi Project -->
-            <section id="tower-of-hanoi">
-                <div class="projects-header">
-                    <div class="projects-info">
-                        <h1 class="section-header"><a href="https://github.com/henryxoliveira/tower-of-hanoi" target="_blank" rel="noopener noreferrer">TOWER OF HANOI</a></h1>
-                    </div>
-                </div>
-                <p>The Tower of Hanoi is a classic sort of child's game where you sort rings from one side of the toy onto the other without stacking a larger ring on a smaller one.</p>
-                <ul>
-                    <li>Here I implemented this classic puzzle with an interactive web interface to demonstrate recursive algorithms</li>
-                    <li>I created a step-by-step visualization that shows the optimal solution path and allows users to experiment with different configurations</li>
-                </ul>
-                <p>This project was to outline concepts I learned in CS data structures and algorithms courses to deepen my understanding of recursion and algorithm complexity</p>
             </section>
 
             <!-- CrawlAI Project -->
@@ -145,6 +150,21 @@
                 <a href="https://substack.com/home/post/p-175077752" class="see-more-button prose-more" target="_blank" rel="noopener noreferrer">I outline what I learned here</a>
             </section>
 
+            <!-- Tower of Hanoi Project -->
+            <section id="tower-of-hanoi">
+                <div class="projects-header">
+                    <div class="projects-info">
+                        <h1 class="section-header"><a href="https://github.com/henryxoliveira/tower-of-hanoi" target="_blank" rel="noopener noreferrer">TOWER OF HANOI</a></h1>
+                    </div>
+                </div>
+                <p>The Tower of Hanoi is a classic sort of child's game where you sort rings from one side of the toy onto the other without stacking a larger ring on a smaller one.</p>
+                <ul>
+                    <li>Here I implemented this classic puzzle with an interactive web interface to demonstrate recursive algorithms</li>
+                    <li>I created a step-by-step visualization that shows the optimal solution path and allows users to experiment with different configurations</li>
+                </ul>
+                <p>This project was to outline concepts I learned in CS data structures and algorithms courses to deepen my understanding of recursion and algorithm complexity</p>
+            </section>
+
             <!-- This Website Project -->
             <section id="this-website">
                 <div class="projects-header">
@@ -163,7 +183,7 @@
 
         <!-- Bottom Back Button -->
         <div class="back-button-container back-button-bottom">
-            <a href="index.html" class="back-button">< BACK</a>
+            <a href="home.html" class="back-button">< BACK</a>
         </div>
         
         <!-- Footer -->
@@ -172,6 +192,6 @@
         </footer>
     </div>
 
-    <script src="script.js"></script>
+    <script src="script.js?v=2"></script>
 </body>
 </html>

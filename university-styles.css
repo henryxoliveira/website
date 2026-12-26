@@ -50,7 +50,6 @@ body.university-page {
 
 /* Scrolled navbar state - shrinks horizontally only */
 .university-navbar.scrolled {
-    max-width: 750px;
     padding: 20px 40px;
     border-radius: 50px;
     margin-top: 0;
@@ -78,7 +77,7 @@ body.university-page {
 .university-nav-back {
     text-decoration: none;
     color: #333;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     letter-spacing: 1px;
     padding: 10px 0;
@@ -118,7 +117,7 @@ body.university-page {
 
 .university-nav-links {
     display: flex;
-    gap: 20px;
+    gap: 38px;
     align-items: center;
     flex-wrap: wrap;
 }
@@ -126,7 +125,7 @@ body.university-page {
 .university-nav-link {
     text-decoration: none;
     color: #333;
-    font-size: 16px;
+    font-size: 17px;
     font-weight: 400;
     letter-spacing: 1px;
     padding: 10px 0;
@@ -171,7 +170,7 @@ body.dark-mode.university-page .university-navbar.scrolled {
 }
 
 body.dark-mode.university-page .university-nav-back {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-back,
@@ -180,7 +179,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-back 
 }
 
 body.dark-mode.university-page .university-nav-back:hover {
-    color: #000;
+    color: #cccccc;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-back:hover,
@@ -189,7 +188,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-back:
 }
 
 body.dark-mode.university-page .university-nav-back::after {
-    background-color: #555;
+    background-color: #ffffff;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-back::after,
@@ -198,7 +197,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-back:
 }
 
 body.dark-mode.university-page .university-nav-link {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-link,
@@ -207,7 +206,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-link 
 }
 
 body.dark-mode.university-page .university-nav-link:hover {
-    color: #000;
+    color: #cccccc;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-link:hover,
@@ -216,7 +215,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-link:
 }
 
 body.dark-mode.university-page .university-nav-link::after {
-    background-color: #555;
+    background-color: #ffffff;
 }
 
 body.dark-mode.university-page .university-navbar.visible .university-nav-link::after,
@@ -226,7 +225,7 @@ body.dark-mode.university-page .university-navbar.scrolled .university-nav-link:
 
 /* Dark mode toggle icon colors for custom university navbar states */
 body.dark-mode.university-page .dark-mode-toggle .moon-icon {
-    color: #333;
+    color: #ffffff;
 }
 
 body.dark-mode.university-page .university-navbar.visible .dark-mode-toggle .moon-icon,
@@ -464,10 +463,11 @@ body.dark-mode.university-page .university-navbar.scrolled .dark-mode-toggle .mo
     font-weight: 400 !important;
 }
 
-/* Academics: bullet list aligned with numbered list above */
-.university-page-container #academics ul {
+/* Dashed lists, indented to match the numbered list above */
+.university-page-container section ul {
     margin-left: 1.25em !important;
     padding-left: 1.75em !important;
+    list-style-type: "-\00a0\00a0" !important;
 }
 
 /* Dark mode styles */
