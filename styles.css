@@ -102,7 +102,7 @@ html {
 .nav-link::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
@@ -124,7 +124,7 @@ html {
 
 .nav-indicator {
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     height: 2px;
     background-color: #555;
     transition: opacity 0.2s ease; /* Position is animated in script.js */
@@ -515,18 +515,40 @@ section#publications {
     width: 100%;
 }
 
-/* Chevron sits in the gap between links, so showing it never shifts the row */
-.connect-link::after {
+/* On hover the chevron slides out to the right from behind the end of the text.
+   The clip shrinks at the same rate as the slide, so it never shows over the last letter.
+   The negative margin cancels its width, so nothing around it moves. */
+.connect-link::after,
+.section-header a::after {
     content: '>';
-    position: absolute;
-    left: 100%;
-    margin-left: 3px;
-    opacity: 0;
-    transition: opacity 0.2s ease;
+    display: inline-block;
+    box-sizing: border-box;
+    width: 1.2em;
+    margin-right: -1.2em;
+    padding-left: 0.3em;
+    text-align: left;
+    transform: translateX(-100%);
+    clip-path: inset(0 0 0 100%);
+    transition: transform 0.3s ease, clip-path 0.3s ease;
 }
 
-.connect-link:hover::after {
-    opacity: 1;
+/* Out of the flow here, so the line break inside these links doesn't add a space before it */
+.connect-link::after {
+    position: absolute;
+    left: 100%;
+}
+
+.connect-link:hover::after,
+.section-header a:hover::after {
+    transform: translateX(0);
+    clip-path: inset(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .connect-link::after,
+    .section-header a::after {
+        transition: none;
+    }
 }
 
 body.dark-mode .connect-link {
@@ -748,9 +770,11 @@ footer {
 footer p {
     margin: 0;
     position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    margin-left: calc(-50vw + 200px);
+    /* 40px in from the right end of the divider above */
+    right: calc(50% - 50vw + 88px);
+    font-size: 15px;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
 }
 
 footer .scroll-to-top {
@@ -1102,266 +1126,6 @@ footer::before {
 }
 
 
-
-/* Mobile Responsive Styles */
-@media (max-width: 768px) {
-    /* General mobile adjustments */
-    body {
-        font-size: 16px;
-        line-height: 1.5;
-    }
-    
-    /* Navigation adjustments */
-    .navbar {
-        padding: 15px 0;
-    }
-    
-    .navbar.scrolled {
-        max-width: 700px;
-        padding: 15px 30px;
-        border-radius: 40px;
-        margin-top: 0;
-    }
-    
-    .nav-container {
-        gap: 18px;
-        max-width: 90%;
-        padding-right: 40px;
-    }
-    
-    .navbar.scrolled .nav-container {
-        gap: 15px;
-        padding-right: 40px;
-        max-width: none;
-    }
-    
-    .nav-link {
-        font-size: 14px;
-        padding: 8px 0;
-    }
-    
-    .navbar.scrolled .nav-link {
-        font-size: 14px;
-        padding: 8px 0;
-    }
-    
-    /* Section adjustments */
-    section {
-        width: 90%;
-        padding: 20px;
-        min-height: 30vh;
-    }
-    
-    .section-header {
-        font-size: 1.5em;
-        margin-bottom: 20px;
-    }
-    
-    section p {
-        font-size: 1em;
-        line-height: 1.4;
-        margin-bottom: 15px;
-    }
-    
-    /* About section mobile layout */
-    .about-content {
-        flex-direction: column;
-        gap: 30px;
-        align-items: center;
-        text-align: center;
-    }
-    
-    .about-photo {
-        width: 250px;
-        height: 350px;
-    }
-    
-    .about-text {
-        text-align: left;
-    }
-    
-    .about-personal {
-        margin-top: 20px;
-        text-align: left;
-    }
-    
-    /* Profile section mobile adjustments */
-    .profile-section {
-        position: relative;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: max-content;
-        max-width: 92vw;
-        text-align: center;
-    }
-    
-    .profile-section h1 {
-        font-size: min(2.5em, 7.2vw);
-        line-height: 1.1;
-        white-space: nowrap;
-    }
-    
-    .profile-section p {
-        font-size: 1.2em;
-        white-space: normal;
-    }
-    
-    .profile-text {
-        padding: 20px 15px;
-    }
-    
-    /* Social buttons mobile */
-    .social-links {
-        gap: 15px;
-        margin-top: 15px;
-    }
-    
-    .social-button {
-        font-size: 1rem;
-        padding: 10px 12px;
-    }
-    
-    /* Connect section mobile */
-    .connect-links {
-        gap: 20px;
-        flex-direction: column;
-        align-items: flex-start;
-    }
-    
-    .connect-link {
-        font-size: 16px;
-        padding: 12px 0;
-    }
-    
-    /* Footer mobile */
-    footer {
-        width: 90%;
-        padding: 15px 0;
-        flex-direction: column;
-        gap: 15px;
-        text-align: center;
-    }
-    
-    footer p {
-        position: static;
-        transform: none;
-        margin-left: 0;
-    }
-    
-    footer .scroll-to-top {
-        position: static;
-        transform: none;
-        margin-right: 0;
-    }
-    
-    /* See more button mobile */
-    .see-more-button {
-        font-size: 16px;
-        padding: 12px 0;
-        margin: 15px auto 0 auto;
-    }
-
-    .resume-link-row {
-        flex-wrap: wrap;
-        gap: 8px 32px;
-    }
-
-    .resume-link-row .see-more-button {
-        margin: 0;
-        font-size: 14px;
-    }
-    
-    /* Subpage mobile adjustments */
-    .page-content {
-        margin-top: 100px;
-        padding: 0 20px;
-    }
-    
-    /* Work page mobile adjustments */
-    .work-page .page-content {
-        padding: 0;
-    }
-    
-    .subpage-section {
-        padding: 0;
-        margin-bottom: 30px;
-    }
-    
-    .back-button {
-        font-size: 16px;
-        padding: 12px 0;
-    }
-}
-
-/* Small mobile devices */
-@media (max-width: 480px) {
-    .navbar {
-        padding: 12px 0;
-    }
-    
-    .navbar.scrolled {
-        max-width: 550px;
-        padding: 12px 25px;
-        border-radius: 35px;
-        margin-top: 0;
-    }
-    
-    .nav-container {
-        gap: 12px;
-        max-width: 95%;
-        padding-right: 30px;
-    }
-    
-    .navbar.scrolled .nav-container {
-        gap: 10px;
-        padding-right: 35px;
-        max-width: none;
-    }
-    
-    .nav-link {
-        font-size: 13px;
-    }
-    
-    .navbar.scrolled .nav-link {
-        font-size: 13px;
-        padding: 8px 0;
-    }
-    
-    section {
-        width: 95%;
-        padding: 15px;
-    }
-    
-    .profile-section {
-        width: max-content;
-        max-width: 92vw;
-    }
-    
-    .profile-section h1 {
-        font-size: min(2.2em, 6.4vw);
-        white-space: nowrap;
-    }
-    
-    .profile-section p {
-        font-size: 1.1em;
-    }
-    
-    .about-photo {
-        width: 200px;
-        height: 280px;
-    }
-    
-    .social-links {
-        gap: 10px;
-    }
-    
-    .social-button {
-        font-size: 0.9rem;
-        padding: 8px 10px;
-    }
-}
-
 /* CSS updated at 08/15/2025 20:56:34 */
 
 /* Work Experience Card Styles */
@@ -1429,23 +1193,6 @@ body.dark-mode .duration {
     color: #999;
 }
 
-/* Mobile responsive styles for work headers */
-@media (max-width: 768px) {
-    .work-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-    }
-    
-    .duration {
-        text-align: left;
-        min-width: auto;
-    }
-    
-    .work-info .section-header {
-        font-size: 1.5em;
-    }
-}
 
 .experience-card {
     background: white;
@@ -1753,21 +1500,6 @@ body.dark-mode .work-page-container section p {
     color: #ffffff !important;
 }
 
-/* Mobile responsive for new work page styles */
-@media (max-width: 768px) {
-    .work-content {
-        padding: 0 20px !important;
-    }
-    
-    .work-page-container section {
-        padding: 15px 0 !important;
-    }
-    
-    .work-page-container .work-title {
-        font-size: 2em !important;
-        margin-bottom: 30px !important;
-    }
-}
 
 /* About page specific styles - using work page section styling with standard margins */
 .about-page .subpage-section section {

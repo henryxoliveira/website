@@ -169,7 +169,7 @@ body.work-page {
 .work-nav-link::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
@@ -337,8 +337,8 @@ body.dark-mode.work-page .work-navbar.scrolled .dark-mode-toggle .moon-icon {
 .work-page-container .work-title {
     font-size: 2.5em !important;
     font-weight: 300 !important;
-    margin-top: 24px !important;
-    margin-bottom: 40px !important;
+    margin-top: 37px !important;
+    margin-bottom: 8px !important;
     color: #333 !important;
     text-align: left !important;
     text-transform: uppercase !important;
@@ -435,10 +435,6 @@ body.dark-mode.work-page .work-navbar.scrolled .dark-mode-toggle .moon-icon {
     width: 100% !important;
 }
 
-.work-page-container .work-info .section-header a:hover::after {
-    content: ' >' !important;
-}
-
 .work-page-container .job-title {
     font-size: 1.1em !important;
     font-weight: 400 !important;
@@ -454,7 +450,7 @@ body.dark-mode.work-page .work-navbar.scrolled .dark-mode-toggle .moon-icon {
 
 .work-page-container .duration {
     font-style: normal !important;
-    color: #888 !important;
+    color: #666 !important;
     font-size: 1.1em !important;
     margin: 0 !important;
     text-align: right !important;
@@ -526,8 +522,13 @@ body.dark-mode.work-page .work-page-container .job-title {
     color: #cccccc !important;
 }
 
+/* styles.css turns every span white in dark mode; keep the location the same color as the title */
+body.dark-mode.work-page .work-page-container .job-title span {
+    color: inherit !important;
+}
+
 body.dark-mode.work-page .work-page-container .duration {
-    color: #999 !important;
+    color: #cccccc !important;
 }
 
 body.dark-mode.work-page .work-page-container section ul,
@@ -563,64 +564,3 @@ body.dark-mode.work-page .work-page-container .work-why-pm-subsection {
     margin: 0 !important;
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .work-page-container {
-        width: 95% !important;
-        padding: 0 30px !important;
-    }
-
-    .work-page-container section {
-        padding: 15px 0 !important;
-    }
-    
-    .work-page-container .work-title {
-        font-size: 2em !important;
-        margin-bottom: 30px !important;
-    }
-    
-    .work-page-container .work-header {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-    }
-    
-    .work-page-container .work-info {
-        max-width: 100% !important;
-    }
-    
-    .work-page-container .duration {
-        text-align: left !important;
-        min-width: auto !important;
-        max-width: 100% !important;
-        white-space: nowrap !important;
-    }
-    
-    .work-page-container .work-info .section-header {
-        font-size: 1.5em !important;
-    }
-    
-    /* Responsive work navbar */
-    .work-navbar {
-        padding: 12px 48px 12px 16px;
-    }
-
-    .work-nav-container {
-        max-width: 100%;
-        padding: 0;
-    }
-    
-    .work-nav-title {
-        font-size: 14px;
-    }
-    
-    .work-nav-links {
-        gap: 10px;
-        overflow-x: auto;
-        overflow-y: hidden;
-    }
-    
-    .work-nav-link {
-        font-size: 11px;
-    }
-}

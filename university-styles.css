@@ -144,7 +144,7 @@ body.university-page {
 .university-nav-link::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
@@ -305,7 +305,7 @@ body.dark-mode.university-page .university-navbar.scrolled .dark-mode-toggle .mo
 .university-page-container .university-title {
     font-size: 2.5em !important;
     font-weight: 300 !important;
-    margin-bottom: 40px !important;
+    margin-bottom: 8px !important;
     color: #333 !important;
     text-align: left !important;
     text-transform: uppercase !important;
@@ -313,6 +313,13 @@ body.dark-mode.university-page .university-navbar.scrolled .dark-mode-toggle .mo
     width: 100% !important;
     max-width: 100% !important;
     box-sizing: border-box !important;
+}
+
+/* One line of space between the navbar and the title. Phones set their own spacing in mobile.css */
+@media (min-width: 769px) {
+    .university-page-container .university-title {
+        padding-top: 32px !important;
+    }
 }
 
 /* Section container with proper width constraints */
@@ -376,7 +383,7 @@ body.dark-mode.university-page .university-navbar.scrolled .dark-mode-toggle .mo
     display: none !important;
 }
 
-/* Section title links — match projects page (underline grow + " >" on hover) */
+/* Section title links — match projects page (underline grow on hover; the chevron is in styles.css) */
 .university-page-container .university-info .section-header a {
     text-decoration: none !important;
     color: inherit !important;
@@ -408,10 +415,6 @@ body.dark-mode.university-page .university-navbar.scrolled .dark-mode-toggle .mo
 
 .university-page-container .university-info .section-header a:hover::before {
     width: 100% !important;
-}
-
-.university-page-container .university-info .section-header a:hover::after {
-    content: ' >' !important;
 }
 
 /* Paragraph text with proper constraints */
@@ -607,76 +610,3 @@ body.dark-mode.university-page .full-width-background {
     }
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .university-page .full-width-background {
-        height: 50vh;
-        top: -100px;
-    }
-    
-    .university-page .background-image {
-        object-position: center 25%;
-    }
-    
-    .university-page .scroll-container {
-        padding-top: 50px !important;
-    }
-    
-    .university-page-container {
-        width: 95% !important;
-        padding: 0 30px !important;
-    }
-    
-    /* Mobile title overlay */
-    .university-title-overlay {
-        position: relative;
-        top: 20px;
-        left: 50%;
-        transform: translateX(-50%);
-        width: 90%;
-        max-width: 350px;
-        text-align: center;
-    }
-    
-    .university-title-overlay h1 {
-        font-size: 2.5em;
-        line-height: 1.1;
-    }
-    
-    .university-page-container section {
-        padding: 15px 0 !important;
-    }
-    
-    .university-page-container .university-title {
-        font-size: 2em !important;
-        margin-bottom: 30px !important;
-    }
-    
-    .university-page-container .university-header {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-    }
-    
-    .university-page-container .university-info {
-        max-width: 100% !important;
-    }
-    
-    .university-page-container .university-info .section-header {
-        font-size: 1.5em !important;
-    }
-    
-    /* Responsive university navbar */
-    .university-nav-container {
-        padding: 0 30px;
-        max-width: 100%;
-    }
-    
-    .university-nav-links {
-        gap: 10px;
-    }
-    
-    .university-nav-link {
-        font-size: 11px;
-    }
-}

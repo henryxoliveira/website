@@ -118,7 +118,7 @@
 .projects-nav-link::after {
     content: '';
     position: absolute;
-    bottom: -5px;
+    bottom: -2px;
     left: 0;
     width: 0;
     height: 2px;
@@ -312,7 +312,8 @@ body.dark-mode.projects-page .full-width-background {
 .projects-page-container .projects-title {
     font-size: 2.5em !important;
     font-weight: 300 !important;
-    margin-bottom: 40px !important;
+    margin-top: 32px !important;
+    margin-bottom: 8px !important;
     color: #333 !important;
     text-align: left !important;
     text-transform: uppercase !important;
@@ -407,10 +408,6 @@ body.dark-mode.projects-page .full-width-background {
 
 .projects-page-container .projects-info .section-header a:hover::before {
     width: 100% !important;
-}
-
-.projects-page-container .projects-info .section-header a:hover::after {
-    content: ' >' !important;
 }
 
 .projects-page-container .project-subtitle {
@@ -535,52 +532,3 @@ body.dark-mode.projects-page .projects-page-container section p {
     }
 }
 
-/* Mobile responsive */
-@media (max-width: 768px) {
-    .projects-nav-container {
-        padding: 0 30px;
-        max-width: 100%;
-    }
-
-    .projects-nav-links {
-        gap: 10px;
-    }
-
-    .projects-nav-link {
-        font-size: 11px;
-    }
-
-    .projects-page-container {
-        width: 95% !important;
-        padding: 0 20px !important;
-    }
-    
-    .projects-page-container section {
-        padding: 15px 0 !important;
-    }
-    
-    .projects-page-container .projects-title {
-        font-size: 2em !important;
-        margin-bottom: 30px !important;
-    }
-    
-    .projects-page-container .projects-header {
-        flex-direction: column !important;
-        align-items: flex-start !important;
-        gap: 10px !important;
-    }
-    
-    .projects-page-container .projects-info {
-        max-width: 100% !important;
-    }
-    
-    .projects-page-container .project-meta {
-        text-align: left !important;
-        min-width: auto !important;
-        max-width: 100% !important;
-    }
-    
-    .projects-page-container .projects-info .section-header {
-        font-size: 1.5em !important;
-    }
-}

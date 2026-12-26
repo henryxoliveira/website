@@ -1,0 +1,523 @@
+/* Phone layout for every page. Loaded last.
+   Everything here sits inside a media query, so windows wider than 768px never see it. */
+
+@media (max-width: 768px) {
+    :root {
+        --page-gutter: 22px;
+        --hero-height: clamp(300px, 46vh, 420px);
+    }
+
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        font-size: 16px;
+        line-height: 1.55;
+    }
+
+    /* ---------- Navbar: one row. Links scroll sideways, the toggle stays put ---------- */
+    nav.navbar,
+    nav.work-navbar,
+    nav.projects-navbar,
+    nav.university-navbar {
+        box-sizing: border-box;
+        padding: 8px 52px 8px 0;
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    /* After scrolling, the bar becomes a floating pill, as on desktop */
+    nav.navbar.scrolled,
+    nav.work-navbar.scrolled,
+    nav.projects-navbar.scrolled,
+    nav.university-navbar.scrolled {
+        top: 8px;
+        max-width: calc(100% - 16px);
+        padding: 3px 46px 3px 0;
+        border-radius: 999px;
+        background: rgba(251, 249, 242, 0.8) !important;
+        /* The pill is the page colour, so a soft shadow is what sets it apart from the text under it */
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.09);
+    }
+
+    body.dark-mode nav.navbar.scrolled,
+    body.dark-mode nav.work-navbar.scrolled,
+    body.dark-mode nav.projects-navbar.scrolled,
+    body.dark-mode nav.university-navbar.scrolled {
+        background: rgba(26, 26, 26, 0.8) !important;
+        box-shadow: 0 2px 14px rgba(0, 0, 0, 0.5);
+    }
+
+    /* The strips that scroll: all links on the main page, section links on the others */
+    .nav-container,
+    .navbar.scrolled .nav-container,
+    .work-nav-links,
+    .projects-nav-links,
+    .university-nav-links {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        gap: 22px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        overscroll-behavior-x: contain;
+        scrollbar-width: none;
+        -webkit-overflow-scrolling: touch;
+        /* Links fade out at both ends instead of being cut off */
+        -webkit-mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+        mask-image: linear-gradient(to right, transparent, #000 14px, #000 calc(100% - 28px), transparent);
+    }
+
+    .nav-container::-webkit-scrollbar,
+    .work-nav-links::-webkit-scrollbar,
+    .projects-nav-links::-webkit-scrollbar,
+    .university-nav-links::-webkit-scrollbar {
+        display: none;
+    }
+
+    .nav-container,
+    .navbar.scrolled .nav-container {
+        width: auto;
+        max-width: none;
+        margin: 0;
+        padding: 0 0 0 var(--page-gutter);
+    }
+
+    /* Room after the last link so it can scroll clear of the fade.
+       A spacer, because iOS ignores right padding at the end of a scrolling row. */
+    .nav-container::after,
+    .work-nav-links::after,
+    .projects-nav-links::after,
+    .university-nav-links::after {
+        content: '';
+        flex: 0 0 6px;
+    }
+
+    .work-nav-container,
+    .projects-nav-container,
+    .university-nav-container,
+    .work-navbar.scrolled .work-nav-container,
+    .projects-navbar.scrolled .projects-nav-container,
+    .university-navbar.scrolled .university-nav-container {
+        justify-content: flex-start;
+        gap: 0;
+        max-width: none;
+        padding: 0 0 0 var(--page-gutter);
+    }
+
+    .work-nav-links,
+    .projects-nav-links,
+    .university-nav-links {
+        flex: 1 1 auto;
+        min-width: 0;
+        /* A gap after Back, so links sliding past it never read as one word */
+        margin-left: 10px;
+        padding: 0 0 0 16px;
+    }
+
+    .work-nav-back,
+    .projects-nav-back,
+    .university-nav-back {
+        position: relative;
+        left: 0;
+        flex: none;
+        white-space: nowrap;
+    }
+
+    .nav-link,
+    .navbar.scrolled .nav-link,
+    .work-nav-back,
+    .projects-nav-back,
+    .university-nav-back,
+    .work-nav-link,
+    .projects-nav-link,
+    .university-nav-link {
+        flex: none;
+        font-size: 13px;
+        padding: 10px 0;
+        white-space: nowrap;
+    }
+
+    /* Underlines sit inside the strip, where they can't be clipped */
+    .nav-indicator,
+    .nav-link::after,
+    .work-nav-link::after,
+    .projects-nav-link::after,
+    .university-nav-link::after {
+        bottom: 0;
+    }
+
+    .dark-mode-toggle,
+    .work-page .dark-mode-toggle,
+    .projects-page .dark-mode-toggle,
+    .university-page .dark-mode-toggle {
+        right: 6px !important;
+        padding: 12px;
+        /* iOS draws button icons in its blue link colour unless told otherwise */
+        color: #000;
+    }
+
+    .scrolled .dark-mode-toggle {
+        right: 1px !important;
+    }
+
+    /* ---------- Sections ---------- */
+    section {
+        box-sizing: border-box;
+        width: auto;
+        max-width: none;
+        min-height: 0;
+        margin: 0;
+        padding: 30px var(--page-gutter);
+    }
+
+    /* Leave room for the navbar when a link jumps to a section */
+    section[id] {
+        scroll-margin-top: 64px;
+    }
+
+    .section-header {
+        font-size: 1.5em;
+        margin-bottom: 22px;
+    }
+
+    section p {
+        font-size: 1em;
+        line-height: 1.55;
+        margin-bottom: 14px;
+    }
+
+    /* Main page: the same paragraph spacing in every section */
+    .scroll-container > section > p {
+        margin: 0 0 16px;
+    }
+
+    /* ---------- Main page: hero ---------- */
+    .full-width-background {
+        height: var(--hero-height);
+    }
+
+    #home.hero {
+        height: var(--hero-height);
+        padding: 0;
+    }
+
+    .profile-section {
+        top: 0;
+        left: 0;
+        width: 100%;
+        padding: 76px var(--page-gutter) 0;
+    }
+
+    .profile-text {
+        padding: 0;
+    }
+
+    .profile-section h1,
+    body.dark-mode .profile-section h1 {
+        font-size: clamp(28px, 8.6vw, 44px);
+    }
+
+    .profile-section p,
+    body.dark-mode .profile-section p {
+        font-size: clamp(16px, 4.7vw, 22px);
+        margin: 4px 0 0;
+        white-space: normal;
+    }
+
+    /* ---------- Main page: about ---------- */
+    #about {
+        margin-top: 0;
+    }
+
+    .about-content {
+        flex-direction: column;
+        gap: 26px;
+        margin-top: 0;
+    }
+
+    .about-photo {
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        aspect-ratio: 1 / 1;
+        object-position: center 80%;
+    }
+
+    .about-text p {
+        margin-bottom: 16px;
+    }
+
+    /* ---------- Main page: link lists ---------- */
+    .see-more-button {
+        font-size: 13px;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+        padding: 10px 0;
+        text-align: left;
+        text-wrap: balance;
+    }
+
+    .see-more-button::before {
+        bottom: 5px;
+    }
+
+    /* A non-breaking space keeps the ">" on the same line as the last word */
+    .see-more-button::after {
+        content: '\00a0>';
+        margin-left: 3px;
+    }
+
+    .resume-link-row {
+        margin-top: 10px;
+    }
+
+    .stack-links {
+        gap: 2px;
+        margin-top: 6px;
+    }
+
+    .see-more-button.link-indent {
+        margin-left: 14px;
+    }
+
+    /* A little air before each new group of links */
+    .stack-links .link-indent + .link-flat {
+        margin-top: 12px;
+    }
+
+    /* Projects: the name gets its own line, with its links underneath */
+    .project-row {
+        flex-wrap: wrap;
+        gap: 0 14px;
+        margin: 12px 0 0 14px;
+    }
+
+    .project-row-flat {
+        margin: 0;
+    }
+
+    .project-name {
+        flex: 0 0 100%;
+        font-size: 13px;
+        letter-spacing: 0.8px;
+        line-height: 1.5;
+        padding-top: 6px;
+    }
+
+    /* ---------- Main page: connect ---------- */
+    .connect-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        justify-items: start;
+        gap: 0 20px;
+        margin-top: 8px;
+    }
+
+    .connect-link {
+        font-size: 13px;
+        letter-spacing: 0.8px;
+        padding: 11px 0;
+    }
+
+    .connect-link::before {
+        bottom: 6px;
+    }
+
+    /* ---------- Footer ---------- */
+    footer {
+        box-sizing: border-box;
+        width: 100%;
+        max-width: none;
+        min-height: 0;
+        margin: 10px 0 0;
+        padding: 20px var(--page-gutter) 26px;
+        justify-content: flex-end;
+    }
+
+    footer p {
+        position: static;
+        margin: 0 12px 0 0;
+        font-size: 13px;
+    }
+
+    footer::before {
+        left: var(--page-gutter);
+        right: var(--page-gutter);
+        width: auto;
+        transform: none;
+    }
+
+    /* ---------- Work, Projects, University pages ---------- */
+    .work-page .scroll-container,
+    .projects-page .scroll-container,
+    .university-page .scroll-container {
+        padding-top: 88px !important;
+    }
+
+    .work-page .page-content,
+    .projects-page .page-content,
+    .university-page .page-content {
+        width: auto !important;
+        max-width: none !important;
+        margin-top: 0 !important;
+        padding: 0 !important;
+    }
+
+    /* One gutter instead of three nested ones, so the text column is wide enough to read */
+    .work-page .work-page-container,
+    .projects-page .projects-page-container,
+    .university-page .university-page-container {
+        width: 100% !important;
+        padding: 0 var(--page-gutter) !important;
+    }
+
+    .work-page-container .work-title,
+    .projects-page-container .projects-title,
+    .university-page-container .university-title {
+        font-size: 28px !important;
+        line-height: 1.25 !important;
+        margin: 0 0 14px !important;
+    }
+
+    .work-page-container section,
+    .projects-page-container section,
+    .university-page-container section {
+        padding: 18px 0 !important;
+    }
+
+    .work-page-container .work-header,
+    .projects-page-container .projects-header,
+    .university-page-container .university-header {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        margin-bottom: 16px !important;
+    }
+
+    .work-page-container .work-info,
+    .projects-page-container .projects-info,
+    .university-page-container .university-info {
+        max-width: 100% !important;
+    }
+
+    .work-page-container .work-info .section-header,
+    .projects-page-container .projects-info .section-header,
+    .university-page-container .university-info .section-header {
+        font-size: 1.35em !important;
+        line-height: 1.3 !important;
+    }
+
+    .work-page-container .job-title {
+        font-size: 1em !important;
+        line-height: 1.45 !important;
+    }
+
+    /* Role and place on separate lines, in place of "Role | Place" wrapping mid-phrase */
+    .job-sep {
+        display: none;
+    }
+
+    .job-place {
+        display: block;
+    }
+
+    .work-page-container .duration {
+        font-size: 0.95em !important;
+        min-width: 0 !important;
+        text-align: left !important;
+    }
+
+    .work-page-container section p,
+    .projects-page-container section p,
+    .university-page-container section p,
+    .work-page-container section ul,
+    .projects-page-container section ul,
+    .university-page-container section ul,
+    .university-page-container section ol,
+    .university-page-container #academics ol {
+        font-size: 1em !important;
+        line-height: 1.6 !important;
+        -webkit-hyphens: manual !important;
+        hyphens: manual !important;
+    }
+
+    /* Lists: a shallow indent, and space between items */
+    .work-page-container section ul,
+    .projects-page-container section ul,
+    .university-page-container section ul,
+    .university-page-container section ol,
+    .university-page-container #academics ol {
+        margin-left: 0 !important;
+        padding-left: 1.35em !important;
+    }
+
+    .work-page-container section li,
+    .projects-page-container section li,
+    .university-page-container section li {
+        margin-bottom: 8px !important;
+    }
+
+    .university-page-container section p.university-quote {
+        margin-left: 0 !important;
+    }
+
+    /* Indented body copy keeps its step, just a smaller one */
+    .projects-page-container #parkd p.projects-body-indent,
+    .work-page-container .work-why-pm-subsection p.work-why-pm-indent {
+        padding-left: 1em !important;
+    }
+
+    .projects-page-container #parkd ul.projects-body-indent {
+        padding-left: 2.35em !important;
+    }
+
+    .back-button-container.back-button-bottom,
+    .work-page .back-button-container,
+    .projects-page .back-button-container,
+    .university-page .back-button-container {
+        box-sizing: border-box;
+        margin: 14px 0 20px !important;
+        padding-left: var(--page-gutter) !important;
+    }
+
+    .back-button {
+        font-size: 13px;
+        letter-spacing: 0.8px;
+        padding: 10px 0;
+    }
+}
+
+/* Touch screens have no hover, so a tapped link would otherwise stay "hovered":
+   underlined, and with the sliding navbar line hidden behind it. */
+@media (hover: none) {
+    .nav-indicator.hover-hidden {
+        opacity: 1;
+    }
+
+    .nav-link:hover::after,
+    .nav-link.hover::after,
+    .work-nav-link:hover::after,
+    .projects-nav-link:hover::after,
+    .university-nav-link:hover::after,
+    .see-more-button:hover::before,
+    .connect-link:hover::before,
+    .back-button:hover::before {
+        width: 0;
+    }
+
+    .see-more-button:hover::after {
+        transform: none;
+    }
+
+    .connect-link:hover::after,
+    .section-header a:hover::after {
+        transform: translateX(-100%);
+        clip-path: inset(0 0 0 100%);
+    }
+
+    .see-more-button:active,
+    .connect-link:active,
+    .back-button:active {
+        opacity: 0.55;
+    }
+}

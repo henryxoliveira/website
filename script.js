@@ -69,8 +69,17 @@ function createNavIndicator(nav, indicator) {
         indicator.style.width = Math.max(activeLink.offsetWidth + offsetWidth * remaining, 0) + 'px';
         indicator.classList.add('positioned');
         if (progress < 1 || now < trackUntil) frame = requestAnimationFrame(draw);
+        else reveal(); // The layout has settled (font loaded, navbar resized), so aim again
     }
-    
+
+    // On phones the links scroll sideways, so bring the current one into view.
+    // Wider windows show every link at once, and this does nothing.
+    function reveal() {
+        const strip = indicator.parentElement;
+        if (!activeLink || strip.scrollWidth <= strip.clientWidth) return;
+        strip.scrollTo({ left: activeLink.offsetLeft - (strip.clientWidth - activeLink.offsetWidth) / 2, behavior: 'smooth' });
+    }
+
     // Slide from wherever the line is now to the given link
     function moveTo(link) {
         if (!link || link === activeLink) return;
@@ -81,6 +90,7 @@ function createNavIndicator(nav, indicator) {
             slideStart = performance.now();
         }
         if (frame === null) frame = requestAnimationFrame(draw);
+        reveal();
     }
     
     // Follow the link while the layout is changing, starting right away
@@ -441,7 +451,7 @@ document.addEventListener('DOMContentLoaded', function() {
     if (isSubpage) {
         const segment = window.location.pathname.split('/').pop() || '';
         const currentPage = segment.replace(/\.html$/i, '');
-        const expectedHref = `home.html#${currentPage}`;
+        const expectedHref = `/#${currentPage}`;
         document.querySelectorAll('.nav-link').forEach(function (link) {
             if (link.getAttribute('href') === expectedHref) {
                 link.classList.add('active');
@@ -598,7 +608,7 @@ document.addEventListener('DOMContentLoaded', function() {
             if (sameOriginReferrer) {
                 window.history.back();
             } else {
-                window.location.href = 'home.html';
+                window.location.href = '/';
             }
         });
     }
